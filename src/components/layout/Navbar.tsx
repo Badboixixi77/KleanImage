@@ -35,7 +35,7 @@ export function Navbar() {
             width={160}
             height={50}
             priority
-            className="h-10 w-auto"
+            style={{ width: "auto", height: "2.5rem" }}
           />
         </Link>
 

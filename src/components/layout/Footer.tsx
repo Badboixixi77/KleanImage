@@ -35,7 +35,12 @@ export function Footer() {
               alt="Klean Image Creative Printing Solutions"
               width={150}
               height={48}
-              className="h-12 w-auto brightness-0 invert mb-4"
+              style={{
+                width: "auto",
+                height: "3rem",
+                filter: "brightness(0) invert(1)",
+              }}
+              className="mb-4"
             />
             <p className="text-sm text-brand-gray-200 leading-relaxed mb-4">
               Professional printing solutions in Lagos, Nigeria. Quality prints,

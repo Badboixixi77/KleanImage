@@ -1,17 +1,19 @@
+"use client";
+import React, { useState } from "react";
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { SERVICE_CATEGORIES } from "@/config/services";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description:
-    "View our portfolio of print work — business cards, banners, branded merchandise, packaging, and more from Klean Image in Lagos.",
-};
+// Note: metadata must be in a separate server component when using "use client".
+// For now the page title is set via the layout default. A server wrapper can be
+// added in TASK-16 when real gallery data is wired.
 
-// Gallery page requires client-side filtering; main content is a Client Component
-// Server component wrapper handles metadata and static shell
+const ALL_CATEGORIES = ["All", ...SERVICE_CATEGORIES] as const;
+type FilterCategory = (typeof ALL_CATEGORIES)[number];
 
 export default function GalleryPage() {
+  const [activeFilter, setActiveFilter] = useState<FilterCategory>("All");
+
   return (
     <>
       {/* Hero */}
@@ -27,41 +29,46 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* Gallery grid */}
-      <section className="py-16 md:py-24">
+      {/* Gallery */}
+      <section className="py-14 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Category filter pills */}
+          {/* Filter pills — proper <button> elements, min 44px */}
           <div
             className="flex flex-wrap gap-2 mb-10"
-            role="list"
-            aria-label="Gallery filters"
+            role="group"
+            aria-label="Filter gallery by category"
           >
-            {["All", ...SERVICE_CATEGORIES].map((cat) => (
-              <span
+            {ALL_CATEGORIES.map((cat) => (
+              <button
                 key={cat}
-                role="listitem"
-                className="rounded-full border border-brand-gray-200 px-4 py-1.5 text-sm font-medium text-brand-gray-700 first:bg-brand-magenta first:text-white first:border-brand-magenta cursor-pointer hover:border-brand-magenta hover:text-brand-magenta transition-colors"
+                type="button"
+                onClick={() => setActiveFilter(cat)}
+                aria-pressed={activeFilter === cat}
+                className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                  activeFilter === cat
+                    ? "bg-brand-magenta text-white border-brand-magenta"
+                    : "border-brand-gray-200 text-brand-gray-700 hover:border-brand-magenta hover:text-brand-magenta"
+                }`}
               >
                 {cat}
-              </span>
+              </button>
             ))}
           </div>
 
-          {/* Placeholder grid — replaced with real images in TASK-35 */}
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {/* Placeholder grid — TODO TASK-35: replace with real CMS photos */}
+          <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
             {Array.from({ length: 12 }).map((_, i) => (
               <div
                 key={i}
                 className="relative aspect-square overflow-hidden rounded-xl bg-brand-gray-100"
-                aria-label={`Gallery placeholder ${i + 1} — TODO: replace with real work photo`}
               >
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-3">
                   <div className="h-8 w-8 rounded-full bg-brand-magenta/20 mb-2 flex items-center justify-center">
                     <span className="text-brand-magenta text-xs font-bold">
                       {i + 1}
                     </span>
                   </div>
-                  <p className="text-xs text-brand-gray-500">
+                  <p className="text-xs text-brand-gray-500 leading-tight">
                     TODO: Real photo
                   </p>
                 </div>
@@ -70,7 +77,6 @@ export default function GalleryPage() {
           </div>
 
           <p className="mt-8 text-center text-sm text-brand-gray-500">
-            {/* TODO TASK-35: Replace placeholders with real portfolio photos from Sanity CMS */}
             More work photos coming soon.
           </p>
         </div>

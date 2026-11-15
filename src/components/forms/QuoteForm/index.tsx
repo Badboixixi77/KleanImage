@@ -25,7 +25,6 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
   } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Find preselected service name
   const preselectedServiceObj = preselectedService
     ? SERVICE_CATALOGUE.find((s) => s.slug === preselectedService)
     : undefined;
@@ -48,19 +47,18 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
       artworkStoragePath: null,
       consentGiven: undefined as unknown as true,
       _honey: "",
-      turnstileToken: "dev-bypass", // TODO TASK-22: replace with real Turnstile token
+      turnstileToken: "dev-bypass",
     },
   });
 
   const STEPS = [
     { label: "Product" },
-    { label: "Finish & Deadline" },
+    { label: "Finish" },
     { label: "Contact" },
     { label: "Review" },
   ];
 
   const handleNext = async () => {
-    // Validate only the fields for the current step
     const stepFields: Record<number, (keyof QuoteRequestInput)[]> = {
       1: ["serviceSlug", "serviceName", "quantity"],
       2: ["deadline", "deliveryMethod"],
@@ -125,12 +123,12 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
   return (
     <div className="rounded-2xl bg-white border border-brand-gray-200 shadow-sm overflow-hidden">
       {/* Step indicator */}
-      <div className="px-6 pt-6 pb-4 border-b border-brand-gray-100">
+      <div className="px-4 pt-5 pb-4 sm:px-6 border-b border-brand-gray-100">
         <StepIndicator steps={STEPS} currentStep={currentStep} />
       </div>
 
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
-        {/* Hidden honeypot */}
+        {/* Honeypot — hidden from real users */}
         <input
           type="text"
           tabIndex={-1}
@@ -140,7 +138,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
           {...form.register("_honey")}
         />
 
-        <div className="px-6 py-8">
+        <div className="px-4 py-6 sm:px-6 sm:py-8">
           {currentStep === 1 && <Step1Product form={form} />}
           {currentStep === 2 && <Step2Finish form={form} />}
           {currentStep === 3 && <Step3Contact form={form} />}
@@ -149,23 +147,23 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
           )}
         </div>
 
-        {/* Error message */}
+        {/* Error */}
         {submitError && (
           <div
-            className="mx-6 mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mx-4 mb-4 sm:mx-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
             role="alert"
           >
             {submitError}
           </div>
         )}
 
-        {/* Navigation */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-brand-gray-100 bg-brand-gray-50">
+        {/* Navigation — full-width buttons on mobile */}
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-t border-brand-gray-100 bg-brand-gray-50">
           {currentStep > 1 ? (
             <button
               type="button"
               onClick={handleBack}
-              className="rounded-lg border border-brand-gray-200 px-4 py-2 text-sm font-medium text-brand-gray-700 hover:bg-brand-gray-100 transition-colors"
+              className="min-h-[44px] rounded-lg border border-brand-gray-200 px-5 py-2 text-sm font-medium text-brand-gray-700 hover:bg-brand-gray-100 transition-colors"
             >
               ← Back
             </button>
@@ -177,7 +175,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
             <button
               type="button"
               onClick={handleNext}
-              className="rounded-lg bg-brand-magenta px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-magenta/90 transition-colors"
+              className="min-h-[44px] rounded-lg bg-brand-magenta px-6 py-2 text-sm font-semibold text-white hover:bg-brand-magenta/90 transition-colors"
             >
               Next →
             </button>
@@ -185,7 +183,7 @@ export function QuoteForm({ preselectedService }: QuoteFormProps) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-brand-magenta px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-magenta/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+              className="min-h-[44px] rounded-lg bg-brand-magenta px-6 py-2 text-sm font-semibold text-white hover:bg-brand-magenta/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             >
               {isSubmitting ? "Submitting…" : "Submit Request"}
             </button>

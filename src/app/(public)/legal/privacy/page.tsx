@@ -107,48 +107,56 @@ export default function PrivacyPolicyPage() {
             We use the following third-party services to operate this website.
             Each is bound by appropriate data processing agreements:
           </p>
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="border-b border-brand-gray-200">
-                <th className="text-left py-2 pr-4 font-semibold text-brand-dark">
-                  Service
-                </th>
-                <th className="text-left py-2 font-semibold text-brand-dark">
-                  Purpose
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-brand-gray-100">
-              {[
-                [
-                  "Supabase",
-                  "Database storage and file storage for quote requests and artwork",
-                ],
-                [
-                  "Resend",
-                  "Transactional email (order confirmations and notifications)",
-                ],
-                ["Vercel", "Website hosting and delivery"],
-                ["Cloudflare", "DNS, security, and bot protection (Turnstile)"],
-                ["Sentry", "Error tracking (no PII included in error reports)"],
-                [
-                  "Plausible Analytics",
-                  "Anonymous website analytics — no cookies, no personal data",
-                ],
-                [
-                  "Sanity",
-                  "Content management system (no visitor data processed)",
-                ],
-              ].map(([name, purpose]) => (
-                <tr key={name}>
-                  <td className="py-2 pr-4 font-medium text-brand-dark">
-                    {name}
-                  </td>
-                  <td className="py-2 text-brand-gray-600">{purpose}</td>
+          <div className="overflow-x-auto -mx-4 px-4">
+            <table className="w-full text-sm border-collapse min-w-[400px]">
+              <thead>
+                <tr className="border-b border-brand-gray-200">
+                  <th className="text-left py-2 pr-4 font-semibold text-brand-dark">
+                    Service
+                  </th>
+                  <th className="text-left py-2 font-semibold text-brand-dark">
+                    Purpose
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-brand-gray-100">
+                {[
+                  [
+                    "Supabase",
+                    "Database storage and file storage for quote requests and artwork",
+                  ],
+                  [
+                    "Resend",
+                    "Transactional email (order confirmations and notifications)",
+                  ],
+                  ["Vercel", "Website hosting and delivery"],
+                  [
+                    "Cloudflare",
+                    "DNS, security, and bot protection (Turnstile)",
+                  ],
+                  [
+                    "Sentry",
+                    "Error tracking (no PII included in error reports)",
+                  ],
+                  [
+                    "Plausible Analytics",
+                    "Anonymous website analytics — no cookies, no personal data",
+                  ],
+                  [
+                    "Sanity",
+                    "Content management system (no visitor data processed)",
+                  ],
+                ].map(([name, purpose]) => (
+                  <tr key={name}>
+                    <td className="py-2 pr-4 font-medium text-brand-dark align-top whitespace-nowrap">
+                      {name}
+                    </td>
+                    <td className="py-2 text-brand-gray-600">{purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section>

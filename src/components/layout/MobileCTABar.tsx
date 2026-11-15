@@ -11,6 +11,7 @@ export function MobileCTABar() {
   return (
     <nav
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 flex border-t border-brand-gray-200 bg-white shadow-lg"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-label="Quick contact actions"
     >
       {/* Call */}
@@ -20,7 +21,7 @@ export function MobileCTABar() {
         aria-label="Call Klean Image"
       >
         <Phone className="h-5 w-5" aria-hidden="true" />
-        <span className="text-[10px] font-medium">Call</span>
+        <span className="text-xs font-medium">Call</span>
       </a>
 
       {/* WhatsApp */}
@@ -32,7 +33,7 @@ export function MobileCTABar() {
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        <span className="text-[10px] font-medium">WhatsApp</span>
+        <span className="text-xs font-medium">WhatsApp</span>
       </a>
 
       {/* Get Quote */}
@@ -42,7 +43,7 @@ export function MobileCTABar() {
         aria-label="Get a quote"
       >
         <FileText className="h-5 w-5" aria-hidden="true" />
-        <span className="text-[10px] font-medium">Get Quote</span>
+        <span className="text-xs font-medium">Get Quote</span>
       </Link>
     </nav>
   );

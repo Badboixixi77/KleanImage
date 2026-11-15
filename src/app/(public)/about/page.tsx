@@ -174,7 +174,7 @@ export default function AboutPage() {
             href={siteConfig.googleMaps.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-magenta hover:underline"
+            className="mt-2 inline-flex items-center min-h-[44px] px-4 rounded-lg border border-brand-magenta text-sm font-semibold text-brand-magenta hover:bg-brand-magenta hover:text-white transition-colors"
           >
             Get Directions →
           </a>

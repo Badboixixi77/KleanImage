@@ -25,15 +25,14 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 shrink-0"
+          className="flex shrink-0 items-center"
           aria-label="Klean Image — Home"
         >
-          {/* TODO: Replace logo.svg with logo.png once owner uploads the real PNG */}
           <Image
             src="/logo.svg"
             alt="Klean Image Creative Printing Solutions"
-            width={160}
-            height={50}
+            width={140}
+            height={45}
             priority
             style={{ width: "auto", height: "2.5rem" }}
           />
@@ -49,7 +48,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-brand-magenta",
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-brand-magenta min-h-[44px] inline-flex items-center",
                 pathname === link.href
                   ? "text-brand-magenta font-semibold"
                   : "text-brand-gray-700",
@@ -68,9 +67,9 @@ export function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Mobile hamburger — min 44×44px */}
         <button
-          className="md:hidden rounded-md p-2 text-brand-gray-700 hover:bg-brand-gray-100"
+          className="md:hidden flex items-center justify-center rounded-md min-h-[44px] min-w-[44px] text-brand-gray-700 hover:bg-brand-gray-100 transition-colors"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -88,7 +87,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden border-t border-brand-gray-200 bg-white px-4 pb-4"
+          className="md:hidden border-t border-brand-gray-200 bg-white px-4 pb-4 overflow-hidden"
         >
           <nav
             className="flex flex-col gap-1 pt-2"
@@ -100,7 +99,7 @@ export function Navbar() {
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "rounded-md px-3 py-3 text-base font-medium transition-colors",
+                  "rounded-md px-3 min-h-[48px] flex items-center text-base font-medium transition-colors",
                   pathname === link.href
                     ? "bg-brand-magenta/10 text-brand-magenta font-semibold"
                     : "text-brand-gray-700 hover:bg-brand-gray-50",
@@ -110,7 +109,7 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-2">
+            <div className="pt-3">
               <Button asChild size="lg" className="w-full">
                 <Link href="/quote" onClick={() => setMobileOpen(false)}>
                   Get a Free Quote

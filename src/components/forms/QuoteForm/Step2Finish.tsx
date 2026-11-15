@@ -33,21 +33,30 @@ const FINISH_OPTIONS = [
 ];
 
 export function Step2Finish({ form }: Step2Props) {
-  const { register, watch, formState: { errors } } = form;
+  const {
+    register,
+    watch,
+    formState: { errors },
+  } = form;
   const deliveryMethod = watch("deliveryMethod");
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-xl font-bold text-brand-dark mb-1">
+        <h2 className="font-display text-lg font-bold text-brand-dark mb-1 sm:text-xl">
           Paper, finish &amp; deadline
         </h2>
-        <p className="text-sm text-brand-gray-500">Tell us about the paper, finish, and when you need it.</p>
+        <p className="text-sm text-brand-gray-500">
+          Tell us about the paper, finish, and when you need it.
+        </p>
       </div>
 
       {/* Paper */}
       <div className="space-y-1.5">
-        <Label htmlFor="paperFinish">Paper / Material <span className="text-brand-gray-400 font-normal">(optional)</span></Label>
+        <Label htmlFor="paperFinish">
+          Paper / Material{" "}
+          <span className="text-brand-gray-400 font-normal">(optional)</span>
+        </Label>
         <select
           id="paperFinish"
           {...register("paperFinish")}
@@ -55,14 +64,19 @@ export function Step2Finish({ form }: Step2Props) {
         >
           <option value="">— Not sure / Any —</option>
           {PAPER_OPTIONS.map((opt) => (
-            <option key={opt} value={opt}>{opt}</option>
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
           ))}
         </select>
       </div>
 
       {/* Finish */}
       <div className="space-y-1.5">
-        <Label htmlFor="finishOptions">Finish <span className="text-brand-gray-400 font-normal">(optional)</span></Label>
+        <Label htmlFor="finishOptions">
+          Finish{" "}
+          <span className="text-brand-gray-400 font-normal">(optional)</span>
+        </Label>
         <select
           id="finishOptions"
           {...register("finishOptions")}
@@ -70,14 +84,18 @@ export function Step2Finish({ form }: Step2Props) {
         >
           <option value="">— No preference —</option>
           {FINISH_OPTIONS.map((opt) => (
-            <option key={opt} value={opt}>{opt}</option>
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
           ))}
         </select>
       </div>
 
       {/* Deadline */}
       <div className="space-y-1.5">
-        <Label htmlFor="deadline">When do you need it? <span className="text-brand-magenta">*</span></Label>
+        <Label htmlFor="deadline">
+          When do you need it? <span className="text-brand-magenta">*</span>
+        </Label>
         <Input
           id="deadline"
           type="date"
@@ -92,22 +110,25 @@ export function Step2Finish({ form }: Step2Props) {
         )}
       </div>
 
-      {/* Delivery method */}
-      <fieldset className="space-y-2">
+      {/* Delivery method — larger touch targets */}
+      <fieldset className="space-y-3">
         <legend className="text-sm font-medium text-brand-dark">
           Delivery method <span className="text-brand-magenta">*</span>
         </legend>
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
           {[
             { value: "pickup", label: "Pickup from shop" },
             { value: "delivery", label: "Delivery to me" },
           ].map((opt) => (
-            <label key={opt.value} className="flex items-center gap-2 cursor-pointer">
+            <label
+              key={opt.value}
+              className="flex items-center gap-3 min-h-[48px] rounded-lg border border-brand-gray-200 px-4 cursor-pointer hover:border-brand-magenta/50 transition-colors has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-magenta/5"
+            >
               <input
                 type="radio"
                 value={opt.value}
                 {...register("deliveryMethod")}
-                className="accent-brand-magenta"
+                className="h-4 w-4 accent-brand-magenta"
               />
               <span className="text-sm text-brand-dark">{opt.label}</span>
             </label>
@@ -115,22 +136,32 @@ export function Step2Finish({ form }: Step2Props) {
         </div>
       </fieldset>
 
-      {/* Delivery area (conditional) */}
+      {/* Delivery area */}
       {deliveryMethod === "delivery" && (
         <div className="space-y-1.5">
-          <Label htmlFor="deliveryArea">Delivery area / LGA <span className="text-brand-magenta">*</span></Label>
+          <Label htmlFor="deliveryArea">
+            Delivery area / LGA <span className="text-brand-magenta">*</span>
+          </Label>
           <Input
             id="deliveryArea"
             placeholder="e.g. Victoria Island, Ikeja, Lekki"
             {...register("deliveryArea")}
-            aria-describedby={errors.deliveryArea ? "deliveryArea-error" : undefined}
+            aria-describedby={
+              errors.deliveryArea ? "deliveryArea-error" : undefined
+            }
           />
           {errors.deliveryArea && (
-            <p id="deliveryArea-error" className="text-xs text-red-600" role="alert">
+            <p
+              id="deliveryArea-error"
+              className="text-xs text-red-600"
+              role="alert"
+            >
               {errors.deliveryArea.message}
             </p>
           )}
-          <p className="text-xs text-brand-gray-400">Delivery fees will be included in your quote.</p>
+          <p className="text-xs text-brand-gray-400">
+            Delivery fees will be included in your quote.
+          </p>
         </div>
       )}
     </div>

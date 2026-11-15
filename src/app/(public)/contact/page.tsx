@@ -28,10 +28,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-14 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-2">
           {/* Contact details */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             <h2 className="font-display text-2xl font-bold text-brand-dark">
               Get in Touch
             </h2>
@@ -46,12 +46,14 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="font-semibold text-brand-dark">Our Shop</p>
-                <p className="text-brand-gray-700">{siteConfig.address}</p>
+                <p className="text-brand-gray-700 text-sm">
+                  {siteConfig.address}
+                </p>
                 <a
                   href={siteConfig.googleMaps.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 text-sm font-medium text-brand-magenta hover:underline"
+                  className="mt-2 inline-flex items-center min-h-[44px] px-4 rounded-lg border border-brand-magenta text-sm font-semibold text-brand-magenta hover:bg-brand-magenta hover:text-white transition-colors"
                 >
                   Get Directions →
                 </a>
@@ -65,10 +67,10 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="font-semibold text-brand-dark">Business Hours</p>
-                <p className="text-brand-gray-700">
+                <p className="text-brand-gray-700 text-sm">
                   {siteConfig.hours.weekday}
                 </p>
-                <p className="text-brand-gray-700">
+                <p className="text-brand-gray-700 text-sm">
                   {siteConfig.hours.saturday}
                 </p>
                 <p className="text-brand-gray-500 text-sm">
@@ -77,7 +79,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* WhatsApp — primary CTA */}
+            {/* WhatsApp */}
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/10">
                 <MessageCircle
@@ -87,8 +89,15 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="font-semibold text-brand-dark">WhatsApp</p>
-                <p className="text-brand-gray-700">{siteConfig.whatsapp}</p>
-                <Button asChild size="sm" variant="whatsapp" className="mt-2">
+                <p className="text-brand-gray-700 text-sm">
+                  {siteConfig.whatsapp}
+                </p>
+                <Button
+                  asChild
+                  size="default"
+                  variant="whatsapp"
+                  className="mt-2"
+                >
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -111,7 +120,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <p className="font-semibold text-brand-dark">Phone</p>
-                  <Button asChild size="sm" variant="outline" className="mt-1">
+                  <Button
+                    asChild
+                    size="default"
+                    variant="outline"
+                    className="mt-2"
+                  >
                     <a href={`tel:${siteConfig.phone}`}>{siteConfig.phone}</a>
                   </Button>
                 </div>
@@ -131,7 +145,7 @@ export default function ContactPage() {
                   <p className="font-semibold text-brand-dark">Email</p>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="text-brand-cyan hover:underline"
+                    className="mt-1 inline-flex min-h-[44px] items-center text-sm text-brand-cyan hover:underline break-all"
                   >
                     {siteConfig.email}
                   </a>
@@ -139,8 +153,8 @@ export default function ContactPage() {
               </div>
             )}
 
-            {/* Mobile CTA buttons (large, for easy tapping) */}
-            <div className="flex flex-col gap-3 pt-4 sm:hidden">
+            {/* Mobile-only large action buttons */}
+            <div className="flex flex-col gap-3 pt-2 sm:hidden">
               <Button asChild size="xl" variant="whatsapp" className="w-full">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -164,35 +178,24 @@ export default function ContactPage() {
               Find Us on the Map
             </h2>
             <div className="overflow-hidden rounded-2xl border border-brand-gray-200 aspect-[4/3] bg-brand-gray-100">
-              {/* TODO: Replace with real Google Maps embed once owner provides API key / embed src */}
-              {/* <iframe
-                src={siteConfig.googleMaps.embedSrc}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Klean Image location on Google Maps"
-              /> */}
+              {/* TODO: Replace with real Google Maps embed once owner provides API key */}
               <div className="flex h-full flex-col items-center justify-center p-8 text-center">
                 <MapPin
                   className="h-12 w-12 text-brand-magenta mb-4"
                   aria-hidden="true"
                 />
-                <p className="font-semibold text-brand-dark">
+                <p className="font-semibold text-brand-dark text-sm">
                   {siteConfig.address}
                 </p>
                 <a
                   href={siteConfig.googleMaps.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 rounded-lg bg-brand-magenta px-4 py-2 text-sm font-semibold text-white hover:bg-brand-magenta/90 transition-colors"
+                  className="mt-4 inline-flex items-center gap-1 min-h-[44px] rounded-lg bg-brand-magenta px-5 py-2 text-sm font-semibold text-white hover:bg-brand-magenta/90 transition-colors"
                 >
                   Open in Google Maps →
                 </a>
-                <p className="mt-4 text-xs text-brand-gray-500">
-                  {/* TODO: Embed real map once Google Maps API key is provided */}
+                <p className="mt-3 text-xs text-brand-gray-500">
                   Map embed coming soon
                 </p>
               </div>

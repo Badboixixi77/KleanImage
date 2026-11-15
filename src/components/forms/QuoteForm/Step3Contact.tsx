@@ -16,7 +16,11 @@ interface UploadedFile {
 }
 
 export function Step3Contact({ form }: Step3Props) {
-  const { register, setValue, formState: { errors } } = form;
+  const {
+    register,
+    setValue,
+    formState: { errors },
+  } = form;
   const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -43,11 +47,17 @@ export function Step3Contact({ form }: Step3Props) {
       });
       const urlRes = await fetch(`/api/upload-url?${params.toString()}`);
       if (!urlRes.ok) {
-        const err = await urlRes.json() as { error?: string };
-        setUploadError(err.error ?? "File type not allowed. Accepted: " + ALLOWED_EXTENSIONS.join(", "));
+        const err = (await urlRes.json()) as { error?: string };
+        setUploadError(
+          err.error ??
+            "File type not allowed. Accepted: " + ALLOWED_EXTENSIONS.join(", "),
+        );
         return;
       }
-      const { uploadUrl, storagePath } = await urlRes.json() as { uploadUrl: string; storagePath: string };
+      const { uploadUrl, storagePath } = (await urlRes.json()) as {
+        uploadUrl: string;
+        storagePath: string;
+      };
 
       // Upload directly to Supabase Storage
       const uploadRes = await fetch(uploadUrl, {
@@ -64,7 +74,9 @@ export function Step3Contact({ form }: Step3Props) {
       setUploadedFile({ name: file.name, storagePath });
       setValue("artworkStoragePath", storagePath);
     } catch {
-      setUploadError("Upload failed. Please check your connection and try again.");
+      setUploadError(
+        "Upload failed. Please check your connection and try again.",
+      );
     } finally {
       setIsUploading(false);
     }
@@ -82,12 +94,16 @@ export function Step3Contact({ form }: Step3Props) {
         <h2 className="font-display text-xl font-bold text-brand-dark mb-1">
           Your contact details
         </h2>
-        <p className="text-sm text-brand-gray-500">We need this to send you the quote.</p>
+        <p className="text-sm text-brand-gray-500">
+          We need this to send you the quote.
+        </p>
       </div>
 
       {/* Full name */}
       <div className="space-y-1.5">
-        <Label htmlFor="customerName">Full name <span className="text-brand-magenta">*</span></Label>
+        <Label htmlFor="customerName">
+          Full name <span className="text-brand-magenta">*</span>
+        </Label>
         <Input
           id="customerName"
           placeholder="e.g. Chukwuemeka Obi"
@@ -103,7 +119,9 @@ export function Step3Contact({ form }: Step3Props) {
 
       {/* Phone */}
       <div className="space-y-1.5">
-        <Label htmlFor="customerPhone">Phone number <span className="text-brand-magenta">*</span></Label>
+        <Label htmlFor="customerPhone">
+          Phone number <span className="text-brand-magenta">*</span>
+        </Label>
         <Input
           id="customerPhone"
           type="tel"
@@ -126,7 +144,8 @@ export function Step3Contact({ form }: Step3Props) {
       {/* Email */}
       <div className="space-y-1.5">
         <Label htmlFor="customerEmail">
-          Email address <span className="text-brand-gray-400 font-normal">(optional)</span>
+          Email address{" "}
+          <span className="text-brand-gray-400 font-normal">(optional)</span>
         </Label>
         <Input
           id="customerEmail"
@@ -146,7 +165,8 @@ export function Step3Contact({ form }: Step3Props) {
       {/* Artwork upload */}
       <div className="space-y-1.5">
         <Label>
-          Artwork file <span className="text-brand-gray-400 font-normal">(optional)</span>
+          Artwork file{" "}
+          <span className="text-brand-gray-400 font-normal">(optional)</span>
         </Label>
         <p className="text-xs text-brand-gray-400">
           Accepted: {ALLOWED_EXTENSIONS.join(", ")} — Max 25 MB
@@ -156,30 +176,42 @@ export function Step3Contact({ form }: Step3Props) {
           <div className="flex items-center justify-between rounded-lg border border-green-200 bg-green-50 px-4 py-3">
             <div className="flex items-center gap-2 text-sm text-green-800">
               <FileText className="h-4 w-4" aria-hidden="true" />
-              <span className="truncate max-w-[200px]">{uploadedFile.name}</span>
+              <span className="truncate max-w-[200px]">
+                {uploadedFile.name}
+              </span>
               <span className="text-green-600 font-medium">✓ Uploaded</span>
             </div>
             <button
               type="button"
               onClick={handleRemoveFile}
               aria-label="Remove uploaded file"
-              className="text-green-600 hover:text-red-600 transition-colors"
+              className="flex items-center justify-center min-h-[44px] min-w-[44px] text-green-600 hover:text-red-600 transition-colors rounded-md"
             >
-              <X className="h-4 w-4" />
+              <X className="h-5 w-5" />
             </button>
           </div>
         ) : (
           <label className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-brand-gray-200 p-6 cursor-pointer hover:border-brand-magenta/50 hover:bg-brand-gray-50 transition-colors">
             {isUploading ? (
               <div className="flex items-center gap-2 text-sm text-brand-gray-500">
-                <div className="h-4 w-4 animate-spin rounded-full border-2 border-brand-magenta border-t-transparent" aria-hidden="true" />
+                <div
+                  className="h-4 w-4 animate-spin rounded-full border-2 border-brand-magenta border-t-transparent"
+                  aria-hidden="true"
+                />
                 Uploading…
               </div>
             ) : (
               <>
-                <Upload className="h-6 w-6 text-brand-gray-400 mb-2" aria-hidden="true" />
-                <span className="text-sm font-medium text-brand-dark">Click to upload your artwork</span>
-                <span className="text-xs text-brand-gray-400 mt-1">or drag and drop</span>
+                <Upload
+                  className="h-6 w-6 text-brand-gray-400 mb-2"
+                  aria-hidden="true"
+                />
+                <span className="text-sm font-medium text-brand-dark">
+                  Click to upload your artwork
+                </span>
+                <span className="text-xs text-brand-gray-400 mt-1">
+                  or drag and drop
+                </span>
               </>
             )}
             <input
@@ -195,7 +227,9 @@ export function Step3Contact({ form }: Step3Props) {
         )}
 
         {uploadError && (
-          <p className="text-xs text-red-600" role="alert">{uploadError}</p>
+          <p className="text-xs text-red-600" role="alert">
+            {uploadError}
+          </p>
         )}
       </div>
     </div>

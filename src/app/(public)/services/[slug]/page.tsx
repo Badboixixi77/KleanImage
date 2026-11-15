@@ -75,7 +75,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1 text-sm text-brand-gray-200 hover:text-brand-magenta mb-6"
+            className="inline-flex items-center gap-1 min-h-[44px] text-sm text-brand-gray-200 hover:text-brand-magenta mb-4"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             All Services
@@ -192,6 +192,25 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       </section>
 
       <CtaBanner />
+
+      {/* Mobile sticky quote bar — visible only on mobile, below the MobileCTABar */}
+      <div
+        className="lg:hidden fixed bottom-16 left-0 right-0 z-30 border-t border-brand-gray-200 bg-white px-4 py-3 shadow-lg flex gap-3"
+        style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+      >
+        <Button asChild size="default" className="flex-1">
+          <Link href={quoteUrl}>
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            Get a Quote
+          </Link>
+        </Button>
+        <Button asChild size="default" variant="whatsapp" className="flex-1">
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            WhatsApp
+          </a>
+        </Button>
+      </div>
     </>
   );
 }

@@ -177,28 +177,17 @@ export default function ContactPage() {
             <h2 className="font-display text-2xl font-bold text-brand-dark">
               Find Us on the Map
             </h2>
-            <div className="overflow-hidden rounded-2xl border border-brand-gray-200 aspect-[4/3] bg-brand-gray-100">
-              {/* TODO: Replace with real Google Maps embed once owner provides API key */}
-              <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-                <MapPin
-                  className="h-12 w-12 text-brand-magenta mb-4"
-                  aria-hidden="true"
-                />
-                <p className="font-semibold text-brand-dark text-sm">
-                  {siteConfig.address}
-                </p>
-                <a
-                  href={siteConfig.googleMaps.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 min-h-[44px] rounded-lg bg-brand-magenta px-5 py-2 text-sm font-semibold text-white hover:bg-brand-magenta/90 transition-colors"
-                >
-                  Open in Google Maps →
-                </a>
-                <p className="mt-3 text-xs text-brand-gray-500">
-                  Map embed coming soon
-                </p>
-              </div>
+            <div className="overflow-hidden rounded-2xl border border-brand-gray-200 aspect-[4/3]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.8633819068486!2d3.3658290750519457!3d6.538931493453795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8dbb39b4d3e1%3A0xb2cea0da2a2cef6f!2s43%20Shipeolu%20St%2C%20Somolu%2C%20Lagos%20102216%2C%20Lagos!5e0!3m2!1sen!2sng!4v1795770579035!5m2!1sen!2sng"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="Klean Image location — 43 Shipeolu Street, Shomolu, Lagos"
+              />
             </div>
           </div>
         </div>

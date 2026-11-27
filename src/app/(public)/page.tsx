@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { HowItWorks } from "@/components/sections/HowItWorks";
+import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { siteConfig } from "@/config/site";
@@ -10,7 +11,7 @@ import {
   FEATURED_GALLERY_QUERY,
   TESTIMONIALS_QUERY,
 } from "@/lib/sanity/queries";
-import type { SanityTestimonial } from "@/types/sanity";
+import type { SanityGalleryItem, SanityTestimonial } from "@/types/sanity";
 
 export const metadata: Metadata = {
   title: `${siteConfig.shortName} — Creative Printing Solutions in Lagos`,
@@ -21,16 +22,20 @@ export const metadata: Metadata = {
   },
 };
 
-// ISR — revalidate every 60 seconds, or on CMS webhook
 export const revalidate = 60;
 
 export default async function HomePage() {
-  // Fetch testimonials from Sanity (graceful fallback if unavailable)
+  // Fetch both in parallel
   let testimonials: SanityTestimonial[] = [];
+  let featuredWork: SanityGalleryItem[] = [];
+
   try {
-    testimonials = await sanityClient.fetch(TESTIMONIALS_QUERY);
+    [testimonials, featuredWork] = await Promise.all([
+      sanityClient.fetch<SanityTestimonial[]>(TESTIMONIALS_QUERY),
+      sanityClient.fetch<SanityGalleryItem[]>(FEATURED_GALLERY_QUERY),
+    ]);
   } catch {
-    // CMS unavailable — use placeholder data, served from static build
+    // CMS unavailable — pages served from static build cache
   }
 
   return (
@@ -38,6 +43,7 @@ export default async function HomePage() {
       <Hero />
       <ServicesOverview />
       <HowItWorks />
+      <FeaturedWork items={featuredWork} />
       <Testimonials testimonials={testimonials} />
       <CtaBanner />
     </>
